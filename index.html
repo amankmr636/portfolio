@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Kumar | ML Engineer & Data Scientist</title>
+<meta name="description" content="Portfolio of Aman Kumar — M.Tech CSE @ IIT Tirupati. Machine Learning, Deep Learning & Data Science.">
+<style>
+  :root{
+    --bg:#04060f;
+    --cyan:#00f0ff;
+    --magenta:#ff2ecc;
+    --purple:#7b2eff;
+    --green:#39ffb0;
+    --text:#e8ecf8;
+    --muted:#8b93b0;
+    --card:rgba(16,22,44,.55);
+    --border:rgba(0,240,255,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+    cursor:none;
+  }
+  ::selection{background:var(--magenta);color:#fff}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#070b18}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--purple));border-radius:5px}
+
+  /* ---------- custom cursor ---------- */
+  .cursor{position:fixed;width:22px;height:22px;border:2px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;mix-blend-mode:screen}
+  .cursor-dot{position:fixed;width:6px;height:6px;background:var(--magenta);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+  .cursor.hovering{width:48px;height:48px;border-color:var(--magenta)}
+  @media (hover:none){.cursor,.cursor-dot{display:none}body{cursor:auto}}
+
+  /* ---------- 3D canvas ---------- */
+  #bg3d{position:fixed;inset:0;z-index:0}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6vw;
+    background:rgba(4,6,15,.55);backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(0,240,255,.12);
+  }
+  .logo{font-size:1.35rem;font-weight:800;letter-spacing:2px;text-decoration:none}
+  .logo span{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;transition:.25s;position:relative}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));transition:.3s}
+  .nav-links a:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+  .nav-links a:hover::after{width:100%}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none}
+  .burger span{width:26px;height:2px;background:var(--cyan)}
+  @media(max-width:820px){
+    .nav-links{position:fixed;top:60px;right:-100%;flex-direction:column;background:rgba(4,6,15,.97);width:70%;height:100vh;padding:50px 40px;transition:.4s;border-left:1px solid var(--border)}
+    .nav-links.open{right:0}
+    .burger{display:flex;cursor:pointer}
+  }
+
+  /* ---------- layout ---------- */
+  main{position:relative;z-index:1}
+  section{min-height:100vh;padding:120px 8vw 80px;position:relative}
+  .sec-title{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;margin-bottom:14px;letter-spacing:1px}
+  .sec-title .hash{color:var(--magenta);text-shadow:0 0 18px var(--magenta)}
+  .sec-sub{color:var(--muted);margin-bottom:56px;max-width:640px;font-size:1.02rem}
+  .grad{background:linear-gradient(90deg,var(--cyan) 0%,var(--purple) 55%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* ---------- hero ---------- */
+  #hero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .hero-tag{color:var(--green);font-family:'Consolas',monospace;font-size:1rem;margin-bottom:14px;letter-spacing:2px;text-shadow:0 0 10px rgba(57,255,176,.6)}
+  .hero-name{font-size:clamp(2.8rem,8vw,6.2rem);font-weight:900;line-height:1.05;letter-spacing:-1px}
+  .hero-name .glow{filter:drop-shadow(0 0 26px rgba(0,240,255,.45))}
+  .hero-role{font-size:clamp(1.05rem,2.4vw,1.6rem);color:var(--muted);margin-top:20px;min-height:2.2em;font-family:'Consolas',monospace}
+  .hero-role .type{color:var(--cyan);text-shadow:0 0 14px rgba(0,240,255,.7)}
+  .hero-role .caret{display:inline-block;width:10px;background:var(--magenta);animation:blink .8s steps(1) infinite;color:transparent}
+  @keyframes blink{50%{opacity:0}}
+  .hero-desc{max-width:620px;color:var(--muted);margin-top:24px;font-size:1.05rem;line-height:1.75}
+  .hero-cta{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap}
+  .btn{padding:14px 34px;border-radius:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.82rem;text-decoration:none;transition:.3s;position:relative;overflow:hidden}
+  .btn-primary{color:#04060f;background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 24px rgba(0,240,255,.35)}
+  .btn-primary:hover{box-shadow:0 0 46px rgba(0,240,255,.7);transform:translateY(-3px)}
+  .btn-ghost{color:var(--cyan);border:1px solid var(--cyan);background:rgba(0,240,255,.05)}
+  .btn-ghost:hover{background:rgba(0,240,255,.14);box-shadow:0 0 26px rgba(0,240,255,.4);transform:translateY(-3px)}
+  .hero-socials{display:flex;gap:16px;margin-top:44px}
+  .soc{width:46px;height:46px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;background:var(--card);backdrop-filter:blur(8px)}
+  .soc svg{width:20px;height:20px;fill:currentColor}
+  .soc:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 22px rgba(0,240,255,.5);transform:translateY(-4px) rotate(6deg)}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,10px)}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+  .about-text p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:1.03rem}
+  .about-text b{color:var(--text)}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 20px;text-align:center;backdrop-filter:blur(10px);transition:.35s}
+  .stat:hover{transform:translateY(-6px);border-color:var(--magenta);box-shadow:0 0 30px rgba(255,46,204,.25)}
+  .stat .num{font-size:2rem;font-weight:900}
+  .stat .lbl{color:var(--muted);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+  /* ---------- education timeline ---------- */
+  .timeline{position:relative;margin-left:14px}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--purple),var(--magenta));box-shadow:0 0 12px rgba(0,240,255,.5)}
+  .t-item{position:relative;padding:0 0 44px 42px}
+  .t-item::before{content:'';position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px var(--cyan)}
+  .t-item:nth-child(2)::before{border-color:var(--green);box-shadow:0 0 14px var(--green)}
+  .t-item:nth-child(3)::before{border-color:var(--purple);box-shadow:0 0 14px var(--purple)}
+  .t-item:nth-child(4)::before{border-color:var(--magenta);box-shadow:0 0 14px var(--magenta)}
+  .t-item:nth-child(5)::before{border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+  .t-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;backdrop-filter:blur(10px);transition:.35s}
+  .t-card:hover{transform:translateX(8px);border-color:var(--cyan);box-shadow:0 0 34px rgba(0,240,255,.2)}
+  .t-year{font-family:'Consolas',monospace;color:var(--green);font-size:.85rem;letter-spacing:2px}
+  .t-deg{font-size:1.25rem;font-weight:800;margin:6px 0 4px}
+  .t-inst{color:var(--muted);font-size:.95rem}
+  .t-score{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--cyan);border:1px solid var(--border);background:rgba(0,240,255,.07)}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;perspective:1400px}
+  .proj{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:34px 30px;backdrop-filter:blur(12px);transition:box-shadow .35s,border-color .35s;transform-style:preserve-3d;position:relative;overflow:hidden}
+  .proj::before{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(0,240,255,.10),transparent 45%);pointer-events:none}
+  .proj:hover{border-color:var(--cyan);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(0,240,255,.18)}
+  .proj-icon{font-size:2.2rem;margin-bottom:18px;filter:drop-shadow(0 0 14px rgba(0,240,255,.6))}
+  .proj h3{font-size:1.3rem;font-weight:800;margin-bottom:12px;line-height:1.35}
+  .proj p{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:12px}
+  .proj ul{list-style:none;margin-bottom:18px}
+  .proj ul li{color:var(--muted);font-size:.88rem;line-height:1.65;padding-left:18px;position:relative}
+  .proj ul li::before{content:'▹';position:absolute;left:0;color:var(--green)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'Consolas',monospace;font-size:.72rem;padding:5px 12px;border-radius:999px;border:1px solid rgba(123,46,255,.45);color:#c4a6ff;background:rgba(123,46,255,.1)}
+
+  /* ---------- skills ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px 26px;backdrop-filter:blur(10px);transition:.35s}
+  .skill-card:hover{transform:translateY(-8px);box-shadow:0 0 38px rgba(123,46,255,.28);border-color:var(--purple)}
+  .skill-card h3{font-size:1.05rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;color:var(--cyan)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:8px 16px;border-radius:10px;font-size:.85rem;border:1px solid var(--border);color:var(--text);background:rgba(0,240,255,.05);transition:.25s}
+  .chip:hover{background:linear-gradient(90deg,rgba(0,240,255,.2),rgba(255,46,204,.2));border-color:var(--magenta);transform:scale(1.07)}
+
+  /* ---------- achievements ---------- */
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .ach{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:34px 28px;text-align:center;backdrop-filter:blur(10px);transition:.35s;position:relative;overflow:hidden}
+  .ach::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.06),transparent);transition:.6s}
+  .ach:hover::after{left:130%}
+  .ach:hover{transform:translateY(-8px) scale(1.02);border-color:var(--green);box-shadow:0 0 36px rgba(57,255,176,.25)}
+  .ach .trophy{font-size:2.4rem;margin-bottom:16px}
+  .ach h3{font-size:1.5rem;font-weight:900;margin-bottom:8px}
+  .ach p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- contact ---------- */
+  #contact{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+  .contact-box{max-width:680px}
+  .contact-box p{color:var(--muted);line-height:1.8;margin:20px 0 40px;font-size:1.05rem}
+  .email-btn{font-size:1rem;padding:18px 44px}
+  .contact-socials{display:flex;gap:20px;justify-content:center;margin-top:50px}
+  footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.8rem;border-top:1px solid rgba(0,240,255,.08);letter-spacing:1px}
+  footer b{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+<canvas id="bg3d"></canvas>
+
+<nav>
+  <a href="#hero" class="logo"><span>&lt;AK /&gt;</span></a>
+  <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">&gt; hello_world();  I am</div>
+    <h1 class="hero-name"><span class="grad glow">Aman Kumar</span></h1>
+    <div class="hero-role"><span class="type" id="typewriter"></span><span class="caret">|</span></div>
+    <p class="hero-desc">M.Tech (CSE) at <b style="color:var(--text)">IIT Tirupati</b> · MCA from <b style="color:var(--text)">NIT Bhopal</b> · MSc (Data Science). I build intelligent systems at the intersection of <b style="color:var(--text)">Machine Learning, Deep Learning & Privacy-Preserving AI</b> — from encrypted scam detection to DeepFake forensics.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    </div>
+    <div class="hero-socials">
+      <a class="soc" href="https://github.com/amankmr636" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
+      <a class="soc" href="https://www.linkedin.com/in/aman-kumar-vishwakarma-1b7707320/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
+      <a class="soc" href="https://instagram.com/amankmrvishwakarma" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.2 4.9.4 4.1.7c-.8.3-1.5.8-2.2 1.4C1.2 2.8.8 3.5.5 4.3.2 5.1 0 6 0 7.3v9.4c0 1.3.2 2.2.5 3 .3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C21.4 1.2 20.7.8 19.9.5c-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.8-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg></a>
+      <a class="soc" href="mailto:amankmr636@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M12 12.7 1.2 5h21.6L12 12.7zM12 15 0 6.4V19c0 1.1.9 2 2 2h20a2 2 0 0 0 2-2V6.4L12 15z"/></svg></a>
+    </div>
+    <div class="scroll-hint">▼ scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="sec-title reveal"><span class="hash">#</span> About <span class="grad">Me</span></h2>
+    <p class="sec-sub reveal">Engineer. Researcher. Problem-solver.</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a Computer Science postgraduate pursuing my <b>M.Tech at IIT Tirupati</b> with an <b>MSc in Data Science</b>, following an MCA from <b>NIT Bhopal (9.27 CGPA)</b> and a B.Sc. (Hons.) in Mathematics.</p>
+        <p>My work focuses on <b>machine learning and privacy-preserving AI</b> — building systems that detect scams over encrypted data with homomorphic encryption, spot DeepFakes with CNNs, and flag fake news with LSTMs.</p>
+        <p>With strong national-level credentials (<b>AIR-45 NIMCET</b>, <b>GATE CS qualified</b>, <b>UGC NET</b>), I bring both mathematical depth and hands-on engineering to every problem I touch.</p>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat"><div class="num grad" data-count="45">0</div><div class="lbl">AIR — NIMCET 2020</div></div>
+        <div class="stat"><div class="num grad" data-count="9.27">0</div><div class="lbl">MCA CGPA · NIT Bhopal</div></div>
+        <div class="stat"><div class="num grad" data-count="3">0</div><div class="lbl">ML Research Projects</div></div>
+        <div class="stat"><div class="num grad" data-count="6">0</div><div class="lbl">Degrees & Certifications</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="sec-title reveal"><span class="hash">#</span> <span class="grad">Education</span></h2>
+    <p class="sec-sub reveal">From mathematics to machine intelligence.</p>
+    <div class="timeline">
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">2024 — 2026</div>
+        <div class="t-deg">M.Tech · Computer Science & Engineering</div>
+        <div class="t-inst">Indian Institute of Technology (IIT) Tirupati</div>
+        <span class="t-score">CGPA 8.06</span>
+      </div></div>
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">POSTGRADUATE</div>
+        <div class="t-deg">MSc · Data Science</div>
+        <div class="t-inst">Specialization in data-driven modelling, ML & analytics</div>
+      </div></div>
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">2020 — 2023</div>
+        <div class="t-deg">MCA · Master of Computer Applications</div>
+        <div class="t-inst">NIT Bhopal (MANIT)</div>
+        <span class="t-score">CGPA 9.27</span>
+      </div></div>
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">2017 — 2020</div>
+        <div class="t-deg">B.Sc. (Hons.) · Mathematics</div>
+        <div class="t-inst">IEHE Bhopal</div>
+        <span class="t-score">78.18%</span>
+      </div></div>
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">2013 — 2015</div>
+        <div class="t-deg">Secondary & Senior Secondary</div>
+        <div class="t-inst">CBSE</div>
+        <span class="t-score">10 CGPA · 91.2%</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="sec-title reveal"><span class="hash">#</span> Featured <span class="grad">Projects</span></h2>
+    <p class="sec-sub reveal">Research-grade ML systems — from encrypted clustering to synthetic-media forensics.</p>
+    <div class="proj-grid">
+      <div class="proj reveal">
+        <div class="proj-icon">🔐</div>
+        <h3>Privacy-Preserving Scam Detection <span class="grad">(Homomorphic Encryption)</span></h3>
+        <p>K-Means–based ML system detecting suspicious behavior via secure clustering on encrypted multi-organization data.</p>
+        <ul>
+          <li>CKKS homomorphic encryption — clustering without exposing sensitive data</li>
+          <li>Fused Aadhaar, Telecom & Banking features to detect cross-org anomalies</li>
+          <li>Dependency-preserving techniques for vertically partitioned datasets</li>
+        </ul>
+        <div class="tags"><span class="tag">C++</span><span class="tag">K-Means</span><span class="tag">FHE / CKKS</span><span class="tag">Machine Learning</span></div>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">🎭</div>
+        <h3>DeepFake Detection <span class="grad">(CNN)</span></h3>
+        <p>Deep learning model detecting manipulated facial images by learning visual artifacts in synthetic media.</p>
+        <ul>
+          <li>Frame extraction, face detection & preprocessing pipeline (OpenCV)</li>
+          <li>Conv2D → MaxPooling → Dense architecture for Real-vs-Fake classification</li>
+          <li>High accuracy on DeepFake benchmark dataset; Tkinter GUI</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow/Keras</span><span class="tag">CNN</span><span class="tag">OpenCV</span></div>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">📰</div>
+        <h3>Fake News Detection <span class="grad">(LSTM)</span></h3>
+        <p>NLP model classifying news articles as real or fake by learning sequential text patterns.</p>
+        <ul>
+          <li>Tokenization + embedding layers converting articles to sequences</li>
+          <li>LSTM network with dense layers for binary classification</li>
+          <li>Trained & evaluated on labeled news corpus; Tkinter interface</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LSTM</span><span class="tag">NLP</span><span class="tag">Deep Learning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="sec-title reveal"><span class="hash">#</span> Tech <span class="grad">Arsenal</span></h2>
+    <p class="sec-sub reveal">Languages, frameworks and tools I work with.</p>
+    <div class="skill-grid">
+      <div class="skill-card reveal"><h3>⚡ Programming</h3><div class="chips"><span class="chip">C / C++</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
+      <div class="skill-card reveal"><h3>🧠 ML & Data Science</h3><div class="chips"><span class="chip">TensorFlow / Keras</span><span class="chip">CNN · LSTM</span><span class="chip">NLP</span><span class="chip">OpenCV</span><span class="chip">K-Means</span><span class="chip">Homomorphic Encryption</span></div></div>
+      <div class="skill-card reveal"><h3>🌐 Web</h3><div class="chips"><span class="chip">HTML / CSS / JS</span><span class="chip">React</span><span class="chip">NodeJS</span></div></div>
+      <div class="skill-card reveal"><h3>🛠 Tools & Core CS</h3><div class="chips"><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Colab</span><span class="chip">DSA · Algorithms</span><span class="chip">DBMS</span><span class="chip">OS · Networks</span></div></div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2 class="sec-title reveal"><span class="hash">#</span> <span class="grad">Achievements</span></h2>
+    <p class="sec-sub reveal">National-level examinations, top ranks.</p>
+    <div class="ach-grid">
+      <div class="ach reveal"><div class="trophy">🏆</div><h3 class="grad">AIR 45</h3><p>NIMCET 2020 — All India Rank among lakhs of aspirants</p></div>
+      <div class="ach reveal"><div class="trophy">🎓</div><h3 class="grad">UGC NET</h3><p>Qualified for Assistant Professorship — 2023</p></div>
+      <div class="ach reveal"><div class="trophy">⚡</div><h3 class="grad">AIR 1247</h3><p>GATE Computer Science — 2024</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2 class="sec-title reveal"><span class="hash">#</span> Let's <span class="grad">Connect</span></h2>
+      <p class="reveal">Open to opportunities in Machine Learning, Data Science and Software Engineering. Whether it's a role, a research collaboration, or just an idea — my inbox is always open.</p>
+      <a href="mailto:amankmr636@gmail.com" class="btn btn-primary email-btn reveal">📧 amankmr636@gmail.com</a>
+      <div class="contact-socials reveal">
+        <a class="soc" href="https://github.com/amankmr636" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
+        <a class="soc" href="https://www.linkedin.com/in/aman-kumar-vishwakarma-1b7707320/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
+        <a class="soc" href="https://instagram.com/amankmrvishwakarma" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.2 4.9.4 4.1.7c-.8.3-1.5.8-2.2 1.4C1.2 2.8.8 3.5.5 4.3.2 5.1 0 6 0 7.3v9.4c0 1.3.2 2.2.5 3 .3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C21.4 1.2 20.7.8 19.9.5c-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.8-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Designed & Built by <b>Aman Kumar</b> · © 2026 · Made with ⚡ and Three.js</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ================= 3D BACKGROUND ================= */
+(function(){
+  const canvas = document.getElementById('bg3d');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x04060f, 0.0011);
+  const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.1, 2000);
+  camera.position.z = 420;
+
+  // ---- particle field ----
+  const COUNT = 2200;
+  const pos = new Float32Array(COUNT*3);
+  const col = new Float32Array(COUNT*3);
+  const palette = [new THREE.Color(0x00f0ff), new THREE.Color(0xff2ecc), new THREE.Color(0x7b2eff), new THREE.Color(0x39ffb0)];
+  for(let i=0;i<COUNT;i++){
+    pos[i*3]   = (Math.random()-0.5)*1600;
+    pos[i*3+1] = (Math.random()-0.5)*1600;
+    pos[i*3+2] = (Math.random()-0.5)*1600;
+    const c = palette[Math.floor(Math.random()*palette.length)];
+    col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+  const stars = new THREE.Points(geo, new THREE.PointsMaterial({size:2.4, vertexColors:true, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending}));
+  scene.add(stars);
+
+  // ---- neon wireframe hero objects ----
+  const group = new THREE.Group();
+  const knot = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(95, 26, 140, 18),
+    new THREE.MeshBasicMaterial({color:0x00f0ff, wireframe:true, transparent:true, opacity:0.16})
+  );
+  group.add(knot);
+  const ico = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(52, 1),
+    new THREE.MeshBasicMaterial({color:0xff2ecc, wireframe:true, transparent:true, opacity:0.22})
+  );
+  ico.position.set(-260, 130, -120);
+  group.add(ico);
+  const octa = new THREE.Mesh(
+    new THREE.OctahedronGeometry(40, 0),
+    new THREE.MeshBasicMaterial({color:0x39ffb0, wireframe:true, transparent:true, opacity:0.25})
+  );
+  octa.position.set(280, -140, -80);
+  group.add(octa);
+  const torus = new THREE.Mesh(
+    new THREE.TorusGeometry(34, 10, 12, 40),
+    new THREE.MeshBasicMaterial({color:0x7b2eff, wireframe:true, transparent:true, opacity:0.28})
+  );
+  torus.position.set(230, 170, -160);
+  group.add(torus);
+  scene.add(group);
+
+  // ---- interaction ----
+  let mx=0, my=0, scrollY=0;
+  addEventListener('mousemove', e=>{
+    mx = (e.clientX/innerWidth - 0.5)*2;
+    my = (e.clientY/innerHeight - 0.5)*2;
+  });
+  addEventListener('scroll', ()=>{ scrollY = window.scrollY; }, {passive:true});
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+  (function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    stars.rotation.y = t*0.02;
+    stars.rotation.x = t*0.008;
+    knot.rotation.x = t*0.18; knot.rotation.y = t*0.24;
+    ico.rotation.x = t*0.4;  ico.rotation.y = t*0.3;
+    octa.rotation.x = -t*0.35; octa.rotation.z = t*0.3;
+    torus.rotation.x = t*0.5; torus.rotation.y = t*0.2;
+    ico.position.y  = 130 + Math.sin(t*0.8)*22;
+    octa.position.y = -140 + Math.cos(t*0.7)*26;
+    torus.position.x = 230 + Math.sin(t*0.5)*18;
+    camera.position.x += (mx*46 - camera.position.x)*0.04;
+    camera.position.y += (-my*46 - camera.position.y - scrollY*0.05)*0.04;
+    camera.lookAt(scene.position);
+    renderer.render(scene, camera);
+  })();
+})();
+
+/* ================= TYPEWRITER ================= */
+(function(){
+  const roles = ['Machine Learning Engineer','Data Scientist','M.Tech CSE @ IIT Tirupati','MCA @ NIT Bhopal','Deep Learning Researcher','MSc (Data Science)','Privacy-Preserving AI Builder'];
+  const el = document.getElementById('typewriter');
+  let ri=0, ci=0, del=false;
+  (function tick(){
+    const word = roles[ri];
+    el.textContent = word.slice(0, ci);
+    if(!del && ci < word.length){ ci++; setTimeout(tick, 65); }
+    else if(!del){ del=true; setTimeout(tick, 1700); }
+    else if(ci > 0){ ci--; setTimeout(tick, 32); }
+    else { del=false; ri=(ri+1)%roles.length; setTimeout(tick, 350); }
+  })();
+})();
+
+/* ================= CUSTOM CURSOR ================= */
+(function(){
+  const cur = document.querySelector('.cursor');
+  const dot = document.querySelector('.cursor-dot');
+  let x=0,y=0,cx=0,cy=0;
+  addEventListener('mousemove', e=>{ x=e.clientX; y=e.clientY; dot.style.left=x+'px'; dot.style.top=y+'px'; });
+  (function loop(){ cx+=(x-cx)*0.16; cy+=(y-cy)*0.16; cur.style.left=cx+'px'; cur.style.top=cy+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a,button,.chip,.stat,.proj,.ach').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>cur.classList.add('hovering'));
+    el.addEventListener('mouseleave', ()=>cur.classList.remove('hovering'));
+  });
+})();
+
+/* ================= SCROLL REVEAL ================= */
+(function(){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ================= COUNT-UP STATS ================= */
+(function(){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target, target = parseFloat(el.dataset.count), dec = String(el.dataset.count).includes('.')?2:0;
+      const t0 = performance.now(), dur = 1600;
+      (function step(now){
+        const p = Math.min((now-t0)/dur, 1), ease = 1-Math.pow(1-p,3);
+        el.textContent = (target*ease).toFixed(dec);
+        if(p<1) requestAnimationFrame(step);
+      })(t0);
+      io.unobserve(el);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+})();
+
+/* ================= 3D TILT ON PROJECT CARDS ================= */
+document.querySelectorAll('.proj').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+    card.style.transform = `rotateY(${(px-0.5)*14}deg) rotateX(${(0.5-py)*14}deg) translateZ(8px)`;
+    card.style.setProperty('--mx', (px*100)+'%');
+    card.style.setProperty('--my', (py*100)+'%');
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+});
+
+/* ================= MOBILE MENU ================= */
+(function(){
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('.nav-links');
+  burger.addEventListener('click', ()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>links.classList.remove('open')));
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aman Kumar | ML Engineer & Data Scientist</title>
-<meta name="description" content="Portfolio of Aman Kumar — M.Tech CSE @ IIT Tirupati. Machine Learning, Deep Learning & Data Science.">
+<title>Aman Kumar | Assistant Professor · AI &amp; ML Researcher &amp; Author</title>
+<meta name="description" content="Portfolio of Prof. Aman Kumar — Assistant Professor, Dept. of AI &amp; ML, Dayananda Sagar College of Engineering, Bangalore. M.Tech CSE (IIT Tirupati), MCA (NIT Bhopal). Published researcher, author and GATE CS faculty.">
 <style>
   :root{
     --bg:#04060f;
@@ -124,6 +124,26 @@
   .t-deg{font-size:1.25rem;font-weight:800;margin:6px 0 4px}
   .t-inst{color:var(--muted);font-size:.95rem}
   .t-score{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--cyan);border:1px solid var(--border);background:rgba(0,240,255,.07)}
+  .t-list{list-style:none;margin-top:14px}
+  .t-list li{color:var(--muted);font-size:.9rem;line-height:1.7;padding-left:18px;position:relative}
+  .t-list li::before{content:'▹';position:absolute;left:0;color:var(--green)}
+  .t-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .t-chips span{font-family:'Consolas',monospace;font-size:.7rem;padding:4px 11px;border-radius:999px;border:1px solid rgba(57,255,176,.35);color:var(--green);background:rgba(57,255,176,.07)}
+  .pub-status{display:inline-block;margin-bottom:14px;padding:4px 13px;border-radius:999px;font-family:'Consolas',monospace;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);border:1px solid rgba(57,255,176,.4);background:rgba(57,255,176,.08)}
+  .pub-venue{color:var(--cyan);font-size:.86rem;font-weight:700;margin-bottom:6px}
+  .pub-authors{color:var(--muted);font-size:.8rem;line-height:1.6;font-style:italic;margin-bottom:14px}
+  .pub-authors b{color:var(--text);font-style:normal}
+  .book-link{display:inline-block;margin-top:4px;font-size:.82rem;font-weight:700;color:var(--cyan);text-decoration:none;border-bottom:1px solid transparent;transition:.25s}
+  .sub-head{font-size:1.05rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin:54px 0 24px;display:flex;align-items:center;gap:14px}
+  .sub-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+  .sub-head span{color:var(--green);font-family:'Consolas',monospace;font-size:.8rem;letter-spacing:1px;text-transform:none}
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
+  .mini{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;backdrop-filter:blur(10px);transition:.3s;display:flex;flex-direction:column;gap:9px}
+  .mini:hover{border-color:var(--cyan);box-shadow:0 0 26px rgba(0,240,255,.18);transform:translateY(-5px)}
+  .mini-kicker{font-family:'Consolas',monospace;font-size:.67rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}
+  .mini h4{font-size:1.02rem;font-weight:800;line-height:1.4}
+  .mini p{color:var(--muted);font-size:.84rem;line-height:1.6;flex:1}
+  .book-link:hover{border-bottom-color:var(--cyan)}
 
   /* ---------- projects ---------- */
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;perspective:1400px}
@@ -179,8 +199,11 @@
   <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#books">Books</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#achievements">Achievements</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -193,15 +216,16 @@
     <div class="hero-tag">&gt; hello_world();  I am</div>
     <h1 class="hero-name"><span class="grad glow">Aman Kumar</span></h1>
     <div class="hero-role"><span class="type" id="typewriter"></span><span class="caret">|</span></div>
-    <p class="hero-desc">M.Tech (CSE) at <b style="color:var(--text)">IIT Tirupati</b> · MCA from <b style="color:var(--text)">NIT Bhopal</b> · MSc (Data Science). I build intelligent systems at the intersection of <b style="color:var(--text)">Machine Learning, Deep Learning & Privacy-Preserving AI</b> — from encrypted scam detection to DeepFake forensics.</p>
+    <p class="hero-desc"><b style="color:var(--text)">Assistant Professor</b>, Dept. of Artificial Intelligence &amp; Machine Learning, <b style="color:var(--text)">Dayananda Sagar College of Engineering</b>, Bangalore. M.Tech (CSE) <b style="color:var(--text)">IIT Tirupati</b> · MCA <b style="color:var(--text)">NIT Bhopal</b>. Researcher, author and research consultant working across <b style="color:var(--text)">Privacy-Preserving ML, Edge AI and Deep Learning</b> — publishing it, teaching it, and writing the books I wish I had.</p>
     <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#research" class="btn btn-primary">View Research</a>
       <a href="#contact" class="btn btn-ghost">Contact Me</a>
     </div>
     <div class="hero-socials">
       <a class="soc" href="https://github.com/amankmr636" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
       <a class="soc" href="https://www.linkedin.com/in/aman-kumar-vishwakarma-1b7707320/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
       <a class="soc" href="https://instagram.com/amankmrvishwakarma" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.2 4.9.4 4.1.7c-.8.3-1.5.8-2.2 1.4C1.2 2.8.8 3.5.5 4.3.2 5.1 0 6 0 7.3v9.4c0 1.3.2 2.2.5 3 .3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C21.4 1.2 20.7.8 19.9.5c-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.8-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg></a>
+      <a class="soc" href="https://www.youtube.com/@pieCode_AK" target="_blank" rel="noopener" aria-label="pieCode YouTube channel"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 2.2a9.8 9.8 0 1 1 0 19.6 9.8 9.8 0 0 1 0-19.6z"/><path d="M9.6 7.3 17 12l-7.4 4.7V7.3z"/></svg></a>
       <a class="soc" href="mailto:amankmr636@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M12 12.7 1.2 5h21.6L12 12.7zM12 15 0 6.4V19c0 1.1.9 2 2 2h20a2 2 0 0 0 2-2V6.4L12 15z"/></svg></a>
     </div>
     <div class="scroll-hint">▼ scroll</div>
@@ -210,19 +234,167 @@
   <!-- ABOUT -->
   <section id="about">
     <h2 class="sec-title reveal"><span class="hash">#</span> About <span class="grad">Me</span></h2>
-    <p class="sec-sub reveal">Engineer. Researcher. Problem-solver.</p>
+    <p class="sec-sub reveal">Assistant Professor. Researcher. Author. Research Consultant.</p>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I'm a Computer Science postgraduate pursuing my <b>M.Tech at IIT Tirupati</b> with an <b>MSc in Data Science</b>, following an MCA from <b>NIT Bhopal (9.27 CGPA)</b> and a B.Sc. (Hons.) in Mathematics.</p>
-        <p>My work focuses on <b>machine learning and privacy-preserving AI</b> — building systems that detect scams over encrypted data with homomorphic encryption, spot DeepFakes with CNNs, and flag fake news with LSTMs.</p>
-        <p>With strong national-level credentials (<b>AIR-45 NIMCET</b>, <b>GATE CS qualified</b>, <b>UGC NET</b>), I bring both mathematical depth and hands-on engineering to every problem I touch.</p>
+        <p>I'm an <b>Assistant Professor in the Department of Artificial Intelligence &amp; Machine Learning</b> at Dayananda Sagar College of Engineering, Bangalore — an <b>M.Tech (CSE) from IIT Tirupati</b>, an <b>MSc in Data Science</b>, an MCA from <b>NIT Bhopal (9.27 CGPA)</b> and a B.Sc. (Hons.) in Mathematics behind that.</p>
+        <p>My research sits at the intersection of <b>Edge AI, privacy-preserving machine learning and applied deep learning</b> — INT8 CNNs running on microcontrollers, lightweight cryptography for constrained devices, U-Net flood-inundation mapping from multi-source remote sensing, and clustering over homomorphically encrypted data. Five of my papers were accepted in 2026 — three of them solo-authored at <b>ATIS 2026</b>, and two at <b>ICCSI 2026</b> for the Springer IFIP AICT series.</p>
+        <p>Alongside teaching, I'm an <b>international author</b> of twelve books on data structures, algorithms, data science, MLOps and competitive-exam preparation, a reviewer for the <b>NeurIPS 2026 TAE workshop</b>, a <b>GATE Computer Science faculty member</b>, and I run <b>pieCode</b>, a YouTube channel teaching core CS. Credentials: <b>GATE CS &amp; DA qualified</b>, <b>UGC-NET</b> qualified, <b>AIR-45 NIMCET</b>.</p>
       </div>
       <div class="stat-grid reveal">
         <div class="stat"><div class="num grad" data-count="45">0</div><div class="lbl">AIR — NIMCET 2020</div></div>
         <div class="stat"><div class="num grad" data-count="9.27">0</div><div class="lbl">MCA CGPA · NIT Bhopal</div></div>
-        <div class="stat"><div class="num grad" data-count="3">0</div><div class="lbl">ML Research Projects</div></div>
-        <div class="stat"><div class="num grad" data-count="6">0</div><div class="lbl">Degrees & Certifications</div></div>
+        <div class="stat"><div class="num grad" data-count="12">0</div><div class="lbl">Books Authored</div></div>
+        <div class="stat"><div class="num grad" data-count="5">0</div><div class="lbl">Papers Accepted · 2026</div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & TEACHING -->
+  <section id="experience">
+    <h2 class="sec-title reveal"><span class="hash">#</span> Experience &amp; <span class="grad">Teaching</span></h2>
+    <p class="sec-sub reveal">Academia, industry consultancy and a classroom that reaches well past the campus.</p>
+    <div class="timeline">
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">2025 — PRESENT</div>
+        <div class="t-deg">Assistant Professor · Artificial Intelligence &amp; Machine Learning</div>
+        <div class="t-inst">Dayananda Sagar College of Engineering (DSCE), Bangalore — an autonomous institute affiliated to VTU</div>
+        <ul class="t-list">
+          <li>Teach Data Structures &amp; Applications, Data Mining and the OOPs-with-Java laboratory; author all lecture decks, lab manuals and course material</li>
+          <li>Departmental roles: VTU SEEL Coordinator · ERP Coordinator · CIE Coordinator</li>
+        </ul>
+        <div class="t-chips"><span>Curriculum Design</span><span>Outcome-Based Education</span><span>Lab &amp; Course Material</span></div>
+      </div></div>
+
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">PART-TIME · CURRENT</div>
+        <div class="t-deg">GATE Computer Science Faculty</div>
+        <div class="t-inst">Online GATE &amp; UGC-NET coaching — lectures and recorded solution series for GATE CS aspirants</div>
+        <ul class="t-list">
+          <li>Teach the full GATE CS syllabus: DSA, algorithms, DBMS, operating systems, computer networks and discrete mathematics</li>
+          <li>Record structured previous-year question solution sets for GATE CS papers</li>
+        </ul>
+        <div class="t-chips"><span>GATE CS</span><span>UGC-NET</span><span>Exam Coaching</span></div>
+      </div></div>
+
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">RESEARCH CONSULTANCY</div>
+        <div class="t-deg">Research Consultant · <span class="grad">VINJEY</span></div>
+        <div class="t-inst">Technical consultancy on ISA Quick Reference Guides — delivered across multiple statements of work</div>
+        <ul class="t-list">
+          <li>Authored and reviewed instruction-set reference material, including RX instruction encoding</li>
+          <li>Resolved client review feedback and carried deliverables through to sign-off</li>
+        </ul>
+        <div class="t-chips"><span>Computer Architecture</span><span>Technical Authoring</span></div>
+      </div></div>
+
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">VISITING</div>
+        <div class="t-deg">Visiting Faculty</div>
+        <div class="t-inst">Dayananda Sagar Institute of Technology (DSIT), Bangalore</div>
+        <div class="t-chips"><span>AI &amp; ML</span><span>Computer Science</span></div>
+      </div></div>
+
+      <div class="t-item reveal"><div class="t-card">
+        <div class="t-year">ONLINE</div>
+        <div class="t-deg">Founder &amp; Educator · <span class="grad">pieCode</span></div>
+        <div class="t-inst">YouTube channel teaching core computer science — data structures, algorithms and programming, explained from first principles</div>
+        <a class="book-link" href="https://www.youtube.com/@pieCode_AK" target="_blank" rel="noopener">▸ youtube.com/@pieCode_AK</a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2 class="sec-title reveal"><span class="hash">#</span> <span class="grad">Research</span> &amp; Publications</h2>
+    <p class="sec-sub reveal">Privacy-preserving machine learning, honest model evaluation, Edge AI and remote sensing — five papers accepted in 2026, three of them solo-authored.</p>
+    <div class="proj-grid">
+
+      <div class="proj reveal">
+        <div class="proj-icon">🛡️</div>
+        <span class="pub-status">Accepted · ATIS 2026</span>
+        <h3>VeilScore: End-to-End Encrypted Fraud Scoring over Vertically Partitioned Data with <span class="grad">Threshold FHE</span></h3>
+        <div class="pub-venue">ATIS 2026 · Applications and Techniques in Information Security</div>
+        <div class="pub-authors"><b>Aman Kumar</b> — sole author</div>
+        <p>Fraud scoring computed entirely under encryption, across records held by separate organisations that never reveal them to each other.</p>
+        <ul>
+          <li>Threshold fully-homomorphic encryption, so no single party can decrypt on its own</li>
+          <li>Operates on vertically partitioned data without a trusted join</li>
+          <li>Scoring stays encrypted end to end, from input features to final decision</li>
+        </ul>
+        <div class="tags"><span class="tag">Threshold FHE</span><span class="tag">Privacy-Preserving ML</span><span class="tag">Fraud Detection</span></div>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">📉</div>
+        <span class="pub-status">Accepted · ATIS 2026</span>
+        <h3>Which Evaluation Mistake Costs the Most? A <span class="grad">Shapley Decomposition</span></h3>
+        <div class="pub-venue">ATIS 2026 · Applications and Techniques in Information Security</div>
+        <div class="pub-authors"><b>Aman Kumar</b> — sole author</div>
+        <p>A method for attributing the gap between a model's reported score and its deployed performance to the individual evaluation mistakes that caused it.</p>
+        <ul>
+          <li>Shapley decomposition assigns blame across methodological errors</li>
+          <li>Applied to machine-learning intrusion detection systems</li>
+          <li>Ranks which mistakes actually cost the most once deployed</li>
+        </ul>
+        <div class="tags"><span class="tag">Shapley Values</span><span class="tag">Intrusion Detection</span><span class="tag">Model Evaluation</span></div>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">📏</div>
+        <span class="pub-status">Accepted · ATIS 2026</span>
+        <h3>How Honest Is the Reported Score? Estimating <span class="grad">Deployed Performance</span></h3>
+        <div class="pub-venue">ATIS 2026 · Applications and Techniques in Information Security</div>
+        <div class="pub-authors"><b>Aman Kumar</b> — sole author</div>
+        <p>What a classifier will really score in deployment when one validation set was used to select, calibrate and threshold it.</p>
+        <ul>
+          <li>Quantifies the optimism introduced by reusing a single validation set</li>
+          <li>Accounts jointly for selection, calibration and threshold choice</li>
+          <li>Gives a practical estimator for honest performance reporting</li>
+        </ul>
+        <div class="tags"><span class="tag">Model Selection</span><span class="tag">Calibration</span><span class="tag">Statistical Validity</span></div>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">🌊</div>
+        <span class="pub-status">Accepted · 2026</span>
+        <h3>Spatio-Temporal Flood Inundation Mapping using <span class="grad">U-Net</span> and a Terrain-Conditioned Temporal MLP</h3>
+        <div class="pub-venue">ICCSI 2026 · Springer IFIP AICT Series · S-VYASA University, Bangalore</div>
+        <div class="pub-authors">Deepshree Buchade, <b>Aman Kumar</b>, Manjunatha B R, Kajal Kumari, Kusum B S, N Nishita, Samriddhi Sharma</div>
+        <p>A hybrid deep-learning pipeline that segments flood extent from multi-source remote sensing imagery and projects it forward in time.</p>
+        <ul>
+          <li>U-Net segmentation backbone over fused optical and SAR observations</li>
+          <li>Terrain-conditioned temporal MLP for spatio-temporal inundation forecasting</li>
+          <li>Evaluated on multi-source satellite data for disaster-response use</li>
+        </ul>
+        <div class="tags"><span class="tag">U-Net</span><span class="tag">Remote Sensing</span><span class="tag">Deep Learning</span><span class="tag">GIS</span></div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-icon">🌫️</div>
+        <span class="pub-status">Accepted · 2026</span>
+        <h3>Source-Aware Air Pollution Monitoring on a Microcontroller: an <span class="grad">INT8 CNN</span> with Gas-Sensor Corroboration</h3>
+        <div class="pub-venue">ICCSI 2026 · Springer IFIP AICT Series · S-VYASA University, Bangalore</div>
+        <div class="pub-authors"><b>Aman Kumar</b> et al.</div>
+        <p>A self-contained ESP32-CAM node that classifies the <i>source</i> of air pollution on-device and corroborates its call against a gas sensor.</p>
+        <ul>
+          <li>Quantised INT8 CNN classifying dust, fog, smoke and normal conditions entirely on the microcontroller</li>
+          <li>MQ135 gas-sensor corroboration to suppress visually ambiguous false positives</li>
+          <li>Full TinyML deployment — no cloud inference, no network dependency</li>
+        </ul>
+        <div class="tags"><span class="tag">TinyML</span><span class="tag">Edge AI</span><span class="tag">INT8 Quantisation</span><span class="tag">ESP32</span></div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-icon">🔬</div>
+        <h3>Ongoing <span class="grad">Research Interests</span></h3>
+        <p>Active lines of work currently under review or in preparation:</p>
+        <ul>
+          <li><b>Lightweight cryptography for Edge AI</b> — instruction-level evaluation of AES, SPECK and PRESENT on ARM Cortex-M</li>
+          <li><b>Hashing &amp; probe complexity</b> — analysis of hash-table behaviour under realistic load</li>
+          <li><b>Caching and model-of-reference systems</b> — co-authored systems research</li>
+          <li><b>Privacy-preserving analytics</b> — CKKS homomorphic encryption over vertically partitioned data</li>
+        </ul>
+        <div class="tags"><span class="tag">Cryptography</span><span class="tag">ARM Cortex-M</span><span class="tag">Systems</span><span class="tag">FHE</span></div>
+      </div>
+
     </div>
   </section>
 
@@ -233,7 +405,7 @@
     <div class="timeline">
       <div class="t-item reveal"><div class="t-card">
         <div class="t-year">2024 — 2026</div>
-        <div class="t-deg">M.Tech · Computer Science & Engineering</div>
+        <div class="t-deg">M.Tech · Computer Science &amp; Engineering</div>
         <div class="t-inst">Indian Institute of Technology (IIT) Tirupati</div>
         <span class="t-score">CGPA 8.06</span>
       </div></div>
@@ -304,6 +476,129 @@
     </div>
   </section>
 
+
+  <!-- BOOKS -->
+  <section id="books">
+    <h2 class="sec-title reveal"><span class="hash">#</span> Published <span class="grad">Books</span></h2>
+    <p class="sec-sub reveal">Twelve titles on Amazon in Kindle and paperback — written for the student I once was, with visual intuition, pseudocode and code that actually runs.</p>
+
+    <h3 class="sub-head reveal">The &quot;for Noobs&quot; Series <span>// technical</span></h3>
+    <div class="proj-grid">
+      <div class="proj reveal">
+        <div class="proj-icon">📘</div>
+        <h3>DSA for Noobs — Part 1: <span class="grad">The Data Structures</span></h3>
+        <p>A ground-up introduction to data structures for anyone who was told they are &quot;bad at DSA&quot; and believed it.</p>
+        <ul>
+          <li>Every structure built from scratch in both C and C++</li>
+          <li>Visual intuition first, then pseudocode, then working programs</li>
+        </ul>
+        <div class="tags"><span class="tag">C / C++</span><span class="tag">Data Structures</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H98GCWFZ" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">📗</div>
+        <h3>DSA for Noobs — Part 2: <span class="grad">The Algorithms</span></h3>
+        <p>Design and analysis of algorithms, carried through with the same step-by-step treatment.</p>
+        <ul>
+          <li>Greedy, divide-and-conquer, dynamic programming and graph algorithms</li>
+          <li>Complexity analysis explained rather than asserted</li>
+        </ul>
+        <div class="tags"><span class="tag">Algorithms</span><span class="tag">DAA</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HXTZVH" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">📊</div>
+        <h3>Data Science for Noobs — Part 1: <span class="grad">The Foundations</span></h3>
+        <p>Python, NumPy, Pandas, SQL and the mathematics behind data science interviews.</p>
+        <ul>
+          <li>Probability and statistics taught through worked examples</li>
+          <li>Interview-shaped practice throughout</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas / SQL</span><span class="tag">Statistics</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9CTSVHH" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">🤖</div>
+        <h3>Data Science for Noobs — Part 2: <span class="grad">Machine Learning &amp; Beyond</span></h3>
+        <p>From classical ML through deep learning, transformers and NLP, with end-to-end case studies.</p>
+        <ul>
+          <li>Model families explained with the intuition behind them</li>
+          <li>Case studies drawn from real interview questions</li>
+        </ul>
+        <div class="tags"><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9CRCNMP" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">💬</div>
+        <h3>Prompt Engineering for Noobs: <span class="grad">Talk to AI So It Actually Works</span></h3>
+        <p>A complete beginner's course in getting useful, reliable output out of large language models.</p>
+        <ul>
+          <li>14 hands-on labs building from first principles</li>
+          <li>200+ ready-to-use prompts</li>
+        </ul>
+        <div class="tags"><span class="tag">LLMs</span><span class="tag">Prompt Design</span><span class="tag">Applied AI</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0HFGY2R17" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="proj reveal">
+        <div class="proj-icon">⚙️</div>
+        <h3>MLOps for Noobs: <span class="grad">From Python to Production</span></h3>
+        <p>A practical textbook on taking machine-learning models out of notebooks and into production systems.</p>
+        <ul>
+          <li>Labs with complete, runnable code</li>
+          <li>Four tool bootcamps covering the production stack</li>
+        </ul>
+        <div class="tags"><span class="tag">MLOps</span><span class="tag">Deployment</span><span class="tag">Production ML</span></div>
+        <a class="book-link" href="https://www.amazon.com/dp/B0HMLKJMBC" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Exam Prep &amp; Practical Guides <span>// GATE · MPPSC · IBPS · SAT · GRE</span></h3>
+    <div class="mini-grid">
+      <div class="mini reveal">
+        <div class="mini-kicker">GATE CS 2027</div>
+        <h4>Computer Science &amp; IT — 50-Day Crash Course</h4>
+        <p>1000+ graded questions fully solved, 6 mini-mocks, 2 full-length mocks and concept diagrams.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0GX2ZMXN9" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">MPPSC</div>
+        <h4>Assistant Professor Paper 1 — General Studies</h4>
+        <p>1000 must-do MCQs in graded format with explanations, theory primers and a rapid-revision appendix.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HP11DX" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">IBPS SO</div>
+        <h4>IT Officer (Scale I) Prelims — Professional Knowledge</h4>
+        <p>1000 fully solved MCQs across 15 chapters, graded eight easy / eight moderate / four difficult per day.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HPJHSW" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">Digital SAT</div>
+        <h4>Ready SAT Go — Mathematics</h4>
+        <p>510+ fully solved questions, a short-trick cheat sheet and two adaptive mock modules.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HZ8CMX" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">GRE</div>
+        <h4>Ready GRE Go — Quantitative Reasoning</h4>
+        <p>510+ fully solved questions with rapid revision and two adaptive mock sections.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HY7DFD" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">Claude / Cowork</div>
+        <h4>The Cowork Lab Manual</h4>
+        <p>Master Claude's Cowork mode from zero — connectors, skills, automation and desktop control in 10 labs.</p>
+        <a class="book-link" href="https://www.amazon.com/dp/B0H9HTQXW1" target="_blank" rel="noopener">▸ View on Amazon</a>
+      </div>
+      <div class="mini reveal">
+        <div class="mini-kicker">In Review</div>
+        <h4>Coding Puzzles for Kids (ages 8–12)</h4>
+        <p>100 screen-free logic and programming activities — commands, loops, debugging, binary, pixel art and secret codes.</p>
+        <span class="book-link" style="color:var(--muted);cursor:default">▸ Coming soon</span>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section id="skills">
     <h2 class="sec-title reveal"><span class="hash">#</span> Tech <span class="grad">Arsenal</span></h2>
@@ -313,17 +608,24 @@
       <div class="skill-card reveal"><h3>🧠 ML & Data Science</h3><div class="chips"><span class="chip">TensorFlow / Keras</span><span class="chip">CNN · LSTM</span><span class="chip">NLP</span><span class="chip">OpenCV</span><span class="chip">K-Means</span><span class="chip">Homomorphic Encryption</span></div></div>
       <div class="skill-card reveal"><h3>🌐 Web</h3><div class="chips"><span class="chip">HTML / CSS / JS</span><span class="chip">React</span><span class="chip">NodeJS</span></div></div>
       <div class="skill-card reveal"><h3>🛠 Tools & Core CS</h3><div class="chips"><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Colab</span><span class="chip">DSA · Algorithms</span><span class="chip">DBMS</span><span class="chip">OS · Networks</span></div></div>
+      <div class="skill-card reveal"><h3>🔌 Edge AI & Systems</h3><div class="chips"><span class="chip">TinyML</span><span class="chip">INT8 Quantisation</span><span class="chip">ESP32 / ARM Cortex-M</span><span class="chip">Embedded C</span><span class="chip">Lightweight Cryptography</span><span class="chip">Remote Sensing</span></div></div>
+      <div class="skill-card reveal"><h3>🎓 Academic & Research</h3><div class="chips"><span class="chip">Technical Writing</span><span class="chip">LaTeX</span><span class="chip">Peer Review</span><span class="chip">NBA / OBE Accreditation</span><span class="chip">Curriculum Design</span><span class="chip">Question-Paper Design</span></div></div>
     </div>
   </section>
 
   <!-- ACHIEVEMENTS -->
   <section id="achievements">
     <h2 class="sec-title reveal"><span class="hash">#</span> <span class="grad">Achievements</span></h2>
-    <p class="sec-sub reveal">National-level examinations, top ranks.</p>
+    <p class="sec-sub reveal">National-level ranks, peer-review service and professional memberships.</p>
     <div class="ach-grid">
       <div class="ach reveal"><div class="trophy">🏆</div><h3 class="grad">AIR 45</h3><p>NIMCET 2020 — All India Rank among lakhs of aspirants</p></div>
-      <div class="ach reveal"><div class="trophy">🎓</div><h3 class="grad">UGC NET</h3><p>Qualified for Assistant Professorship — 2023</p></div>
-      <div class="ach reveal"><div class="trophy">⚡</div><h3 class="grad">AIR 1247</h3><p>GATE Computer Science — 2024</p></div>
+      <div class="ach reveal"><div class="trophy">⚡</div><h3 class="grad">AIR 1247</h3><p>GATE Computer Science 2024 — also GATE Data Science &amp; AI qualified</p></div>
+      <div class="ach reveal"><div class="trophy">🎓</div><h3 class="grad">UGC-NET</h3><p>Computer Science &amp; Applications, 2023 — qualified for Assistant Professorship</p></div>
+      <div class="ach reveal"><div class="trophy">🧾</div><h3 class="grad">Reviewer</h3><p>NeurIPS 2026 — TAE (Trust-AI-Eval) Workshop · peer-review service</p></div>
+      <div class="ach reveal"><div class="trophy">🏛️</div><h3 class="grad">ACM Member</h3><p>Professional Member, ACM India — since 2026</p></div>
+      <div class="ach reveal"><div class="trophy">📚</div><h3 class="grad">Author ×12</h3><p>International author — technical series plus GATE, MPPSC, IBPS, SAT and GRE preparation titles</p></div>
+      <div class="ach reveal"><div class="trophy">📄</div><h3 class="grad">5 Papers</h3><p>Accepted in 2026 — three solo-authored at ATIS 2026, two at ICCSI 2026 (Springer IFIP AICT)</p></div>
+      <div class="ach reveal"><div class="trophy">▶️</div><h3 class="grad">pieCode</h3><p>YouTube channel teaching core computer science to students worldwide</p></div>
     </div>
   </section>
 
@@ -331,8 +633,9 @@
   <section id="contact">
     <div class="contact-box">
       <h2 class="sec-title reveal"><span class="hash">#</span> Let's <span class="grad">Connect</span></h2>
-      <p class="reveal">Open to opportunities in Machine Learning, Data Science and Software Engineering. Whether it's a role, a research collaboration, or just an idea — my inbox is always open.</p>
+      <p class="reveal">Open to <b>research collaborations</b>, <b>GATE / UGC-NET Computer Science teaching</b>, guest lectures, peer review and consulting in Machine Learning and Edge AI. Whether it's a paper, a course, or just an idea — my inbox is always open.</p>
       <a href="mailto:amankmr636@gmail.com" class="btn btn-primary email-btn reveal">📧 amankmr636@gmail.com</a>
+      <p class="reveal" style="margin-top:18px;font-size:.92rem;color:var(--muted)">Academic enquiries: <a href="mailto:aman-aiml@dayanandasagar.edu.in" style="color:var(--cyan);text-decoration:none">aman-aiml@dayanandasagar.edu.in</a></p>
       <div class="contact-socials reveal">
         <a class="soc" href="https://github.com/amankmr636" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
         <a class="soc" href="https://www.linkedin.com/in/aman-kumar-vishwakarma-1b7707320/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
@@ -342,7 +645,7 @@
   </section>
 </main>
 
-<footer>Designed & Built by <b>Aman Kumar</b> · © 2026 · Made with ⚡ and Three.js</footer>
+<footer>Designed &amp; Built by <b>Prof. Aman Kumar</b> · © 2026 · Made with ⚡ and Three.js</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -437,7 +740,7 @@
 
 /* ================= TYPEWRITER ================= */
 (function(){
-  const roles = ['Machine Learning Engineer','Data Scientist','M.Tech CSE @ IIT Tirupati','MCA @ NIT Bhopal','Deep Learning Researcher','MSc (Data Science)','Privacy-Preserving AI Builder'];
+  const roles = ['Assistant Professor','Researcher','Author','Research Consultant','M.Tech CSE @ IIT Tirupati','GATE CS Faculty','Privacy-Preserving AI Builder'];
   const el = document.getElementById('typewriter');
   let ri=0, ci=0, del=false;
   (function tick(){
